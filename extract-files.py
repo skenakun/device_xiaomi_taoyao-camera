@@ -33,7 +33,10 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so'),
     'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so')
-        .sig_replace('08 AD 40 F9', '08 A9 40 F9'),
+        .sig_replace('08 AD 40 F9', '08 A9 40 F9')
+        # Skip the broken V10 MI_open_lib path; this blob needs the V11
+        # libmicampostproc_client interface on current Taoyao vendor blobs.
+        .sig_replace('54 11 00 94', '07 00 00 14'),
     'system/lib64/libcamera_mianode_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so'),
 }  # fmt: skip
