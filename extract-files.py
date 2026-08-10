@@ -32,9 +32,9 @@ blob_fixups: blob_fixups_user_type = {
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
     'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
-        .add_needed('libcamera_shim.so'),
+        .add_needed('libgui_shim_miuicamera.so'),
     'system/lib64/libcamera_mianode_jni.xiaomi.so': blob_fixup()
-        .add_needed('libcamera_shim.so'),
+        .add_needed('libgui_shim_miuicamera.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

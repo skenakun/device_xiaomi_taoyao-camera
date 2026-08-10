@@ -9,4 +9,4 @@ PRODUCT_COPY_FILES += \
 
 # Shims
 PRODUCT_PACKAGES += \
-    libcamera_shim
+    libgui_shim_miuicamera
